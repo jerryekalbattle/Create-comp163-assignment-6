@@ -54,3 +54,17 @@ for contact_num, contact in enumerate(contacts, start=1):
     address_formatted = ' '.join(cleaned_address_parts)
 
 
+    # commit 3
+    # Implement phone number standardization
+
+    digits_only = ''.join(char for char in phone if char.isdigit())
+
+
+    if len(digits_only) == 10:
+        phone_formatted = f"({digits_only[:3]}) {digits_only[3:6]}-{digits_only[6:]}"
+    elif len(digits_only) == 11 and digits_only.startswith('1'):
+        phone_formatted = f"({digits_only[1:4]}) {digits_only[4:7]}-{digits_only[7:]}"
+    else:
+        phone_formatted = phone.strip()
+
+
