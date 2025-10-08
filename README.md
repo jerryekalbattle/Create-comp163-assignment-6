@@ -15,7 +15,7 @@ Phone Number
 The phone number field is cleaned to extract only the digits. The code then applies conditional formatting.
 
 Email
-Email addresses are normalized by stripping all leading or trailing whitespace and converting the entire string to lowercase to ensure consistency (e.g., jfdOE@email.com becomes jfdoe@email.com).
+Email addresses are normalized by stripping all leading or trailing whitespace and converting the entire string to lowercase to ensure consistency.
 
 Address
 The address field is cleaned by stripping commas and periods. All parts of the address are converted to .title(). The script includes smart state detection. It checks if a word is a 2 letter US state abbreviation like nc and makes it .Upper().
