@@ -27,5 +27,30 @@ for contact_num, contact in enumerate(contacts, start=1):
 
     name, phone, email, address = fields
 
+    # commit 2
+    # Add name and address cleaning with string methods
+    # name cleaning with sring methods
+    name = name.strip().replace('-', ' ').replace('_', ' ')
+    name_parts = name.split()
+    cleaned_name_parts = []
+    for part in name_parts:
+        # Keep only alphabetic characters and apostrophes
+        clean_part = ''.join(char for char in part if char.isalpha() or char == "'")  # .isalpha() [cite: 26]
+        if clean_part:
+            cleaned_name_parts.append(clean_part.title())
+    name = ' '.join(cleaned_name_parts)
+
+    # Clean Email
+    email = email.strip().lower().replace(' ', '')
+    # address cleaning with string methods
+    address = address.strip().replace(',', '').replace('.', '')
+    address_parts = address.split()
+    cleaned_address_parts = []
+
+
+    for part in address_parts:
+        cleaned_address_parts.append(part.title())
+
+    address_formatted = ' '.join(cleaned_address_parts)
 
 
