@@ -68,3 +68,24 @@ for contact_num, contact in enumerate(contacts, start=1):
         phone_formatted = phone.strip()
 
 
+    # commit 4
+    # Add smart state detection using split and join
+
+    state_abbreviations = {'nc', 'ny', 'ca', 'tx', 'fl', 'il', 'ma', 'az', 'nv', 'co', 'wa', 'ga', 'pa', 'mi', 'oh','va', 'md', 'sc', 'al', 'tn', 'ut', 'or', 'ky', 'ar', 'ms', 'la', 'wv', 'me', 'vt', 'nh','ri', 'de', 'ak', 'hi', 'mt', 'id', 'wy', 'nd', 'sd', 'ne', 'ks', 'ok'}
+
+
+    address = address.strip().replace(',', '').replace('.', '')
+    address_parts = address.split()
+    cleaned_address_parts = []
+
+    for part in address_parts:
+
+        if len(part) == 2 and part.isalpha() and part.lower() in state_abbreviations:  # .isalpha() [cite: 26]
+            cleaned_address_parts.append(part.upper())
+        else:
+            cleaned_address_parts.append(part.title())
+    address_formatted = ' '.join(cleaned_address_parts)
+    # Save cleaned contact
+    cleaned_contacts.append({'name': name, 'phone': phone_formatted, 'email': email, 'address': address_formatted})
+
+
