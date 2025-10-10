@@ -35,7 +35,7 @@ for contact_num, contact in enumerate(contacts, start=1):
     cleaned_name_parts = []
     for part in name_parts:
         # Keep only alphabetic characters and apostrophes
-        clean_part = ''.join(char for char in part if char.isalpha() or char == "'")  # .isalpha() [cite: 26]
+        clean_part = ''.join(char for char in part if char.isalpha() or char == "'")  # .isalpha()
         if clean_part:
             cleaned_name_parts.append(clean_part.title())
     name = ' '.join(cleaned_name_parts)
@@ -80,7 +80,7 @@ for contact_num, contact in enumerate(contacts, start=1):
 
     for part in address_parts:
 
-        if len(part) == 2 and part.isalpha() and part.lower() in state_abbreviations:  # .isalpha() [cite: 26]
+        if len(part) == 2 and part.isalpha() and part.lower() in state_abbreviations:  # .isalpha()
             cleaned_address_parts.append(part.upper())
         else:
             cleaned_address_parts.append(part.title())
@@ -121,3 +121,4 @@ for contact in cleaned_contacts:
         name = current_name
 
     print(f"{name:<30} {phone:<20} {email}")
+
