@@ -108,7 +108,7 @@ print(f"Total contacts processed: {len(cleaned_contacts)}")
 print("\n=== FORMATTED FOR PRINTING ===")
 
 for contact in cleaned_contacts:
-    current_name = contact['name']
+    current_name = contact['name'].title()
     phone = contact['phone']
     email = contact['email']
 
@@ -121,4 +121,5 @@ for contact in cleaned_contacts:
         name = current_name
 
     print(f"{name:<30} {phone:<20} {email}")
+
 
